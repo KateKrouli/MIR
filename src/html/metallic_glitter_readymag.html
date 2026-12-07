@@ -1,0 +1,97 @@
+<canvas id="mir-glitter" style="position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('mir-glitter');
+  const ctx = canvas.getContext('2d');
+  const C = {
+    count: 66,
+    speed: 1,
+    shine: 0.65,
+    glow: 0.55,
+    size: 1,
+    topX: 0.635,
+    bottomX: 0.625,
+    topWidth: 0.105,
+    bottomWidth: 0.43,
+    fallHeight: 0.78
+  };
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  const clamp = (x,a=0,b=1) => Math.max(a,Math.min(b,x));
+  const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
+  const colors = [[232,237,245],[199,211,219],[232,202,151],
+                  [204,159,140],[198,175,185],[168,199,192]];
+  function polygon(n, inner=1) {
+    const pts=[];
+    for(let i=0;i<n;i++) {
+      const a=i*2*Math.PI/n-Math.PI/2;
+      const r=i%2 ? inner : 1;
+      pts.push([r*Math.cos(a),r*Math.sin(a)]);
+    }
+    return pts;
+  }
+  function shape() {
+    const kind=Math.floor(rnd(0,6));
+    if(kind===0) return polygon(10,0.44);
+    if(kind===1) return polygon(18);
+    if(kind===2) return polygon(3);
+    if(kind===3) return [[-1,-.72],[1,-.72],[1,.72],[-1,.72]];
+    if(kind===4) return polygon(6);
+    return [[-.9,-.65],[.75,-.9],[1,.35],[.25,1],[-.8,.55]];
+  }
+  const particles = Array.from({length:C.count}, () => ({
+    p:Math.random(), u:rnd(-.96,.96), v:rnd(.045,.13),
+    r:rnd(1.7,5.1), angle:rnd(0,Math.PI*2),
+    roll:rnd(-1.5,1.5), tilt:rnd(0,Math.PI*2),
+    tumble:rnd(.9,2.4)*(Math.random()<.5?-1:1),
+    phase:rnd(0,Math.PI*2), drift:rnd(.55,1.4),
+    opacity:rnd(.38,.93), color:colors[Math.floor(Math.random()*colors.length)],
+    points:shape()
+  }));
+  let W=0,H=0,dpr=1,last=null,t=0;
+  function resize() {
+    const b=canvas.getBoundingClientRect(); W=b.width; H=b.height;
+    dpr=Math.min(window.devicePixelRatio||1,2.5);
+    canvas.width=Math.max(1,Math.round(W*dpr));
+    canvas.height=Math.max(1,Math.round(H*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  new ResizeObserver(resize).observe(canvas); resize();
+  function render(now) {
+    const dt=last===null ? 0 : Math.min((now-last)/1000,.05);
+    last=now; t+=dt;
+    ctx.clearRect(0,0,W,H);
+    const scale=W/1600;
+    for(const f of particles) {
+      f.p=(f.p+dt*f.v*C.speed)%1;
+      const p=f.p;
+      const beamWidth=C.topWidth+(C.bottomWidth-C.topWidth)*p;
+      const center=C.topX+(C.bottomX-C.topX)*p;
+      const u=clamp(f.u+.06*Math.sin(t*f.drift+f.phase),-1,1);
+      const x=(center+u*beamWidth/2)*W, y=p*H*C.fallHeight;
+      const edge=smooth(p/.08)*smooth((1-p)/.16)*smooth((1-Math.abs(u))/.22);
+      const tilt=f.tilt+t*f.tumble*C.speed;
+      const normal=Math.cos(tilt);
+      const projection=.13+.87*Math.abs(normal);
+      const spec=Math.pow(Math.max(0,Math.cos(tilt-.55)),22);
+      const r=f.r*scale*C.size;
+      const a=f.angle+t*f.roll*C.speed;
+      const base=f.color;
+      const lit=.30+.47*Math.abs(normal);
+      const flash=spec*C.shine;
+      const rgb=base.map(v=>Math.round(clamp(v*lit+(255-v*lit)*flash,0,255)));
+      ctx.save();
+      ctx.translate(x,y); ctx.rotate(a); ctx.scale(projection,1);
+      ctx.globalAlpha=clamp(f.opacity*edge*(.65+.35*Math.abs(normal)+flash*.3));
+      ctx.fillStyle=`rgb(${rgb.join(',')})`;
+      ctx.shadowColor=`rgba(255,244,225,${flash*C.glow})`;
+      ctx.shadowBlur=flash*5*scale*C.glow;
+      ctx.beginPath();
+      f.points.forEach(([px,py],i)=>i?ctx.lineTo(px*r,py*r):ctx.moveTo(px*r,py*r));
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+</script>
