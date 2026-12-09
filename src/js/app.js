@@ -13,8 +13,8 @@ const routeButton = firstScreen?.querySelector('.first-screen__button');
 const mapButton = map?.querySelector('.map__button');
 const placeFadeDuration = prefersReducedMotion.matches ? 0 : 300;
 const markerFadeDuration = prefersReducedMotion.matches ? 0 : 500;
-const preloaderFadeDuration = 800;
-const finishSearchDuration = 3000;
+const preloaderFadeDuration = 1500;
+const finishSearchDuration = 5000;
 const finishMarkerCount = 7;
 const finishPlace = {
   id: 'gum',
@@ -243,6 +243,27 @@ const configureShareLinks = () => {
   }
 };
 configureShareLinks();
+
+const configureShareBlockScroll = () => {
+  const shareBlock = finalSection?.querySelector('.share-block');
+  const productBlock = document.querySelector('.product-block');
+  
+  if (!shareBlock || !productBlock) {
+    return;
+  }
+
+  shareBlock.addEventListener('click', (e) => {
+    // Не скроллим если клик по ссылкам или кнопкам
+    if (e.target.closest('a')) {
+      return;
+    }
+    
+    productBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+};
+
+configureShareBlockScroll();
+
 const getDemoPosition = (index, count) => {
   const columns = Math.min(6, count);
   const rows = Math.ceil(count / columns);
@@ -379,7 +400,14 @@ const setFinishFooterMessage = (message) => {
     throw new Error('The finish-stage message was not found.');
   }
 
-  footerText.textContent = message;
+  // Плавный переход текста с opacity
+  footerText.style.transition = 'opacity 0.6s ease-in-out';
+  footerText.style.opacity = '0';
+  
+  window.setTimeout(() => {
+    footerText.textContent = message;
+    footerText.style.opacity = '1';
+  }, 300);
 };
 const renderTimelinePlace = (timelineType, place) => {
   const card = finalSection?.querySelector(`.timeline__item--${timelineType}`);
@@ -656,7 +684,7 @@ const startFinishSearch = (markers) => {
     activeMarker.classList.add('marker--active');
     finishSearchTimeout = window.setTimeout(
       activateNextMarker,
-      Math.min(350, remaining),
+      Math.min(300, remaining),
     );
   };
 
@@ -806,7 +834,7 @@ if (firstScreen) {
     window.setTimeout(() => {
       firstScreen.classList.add('first-screen--preloader-exit');
       window.setTimeout(activateFirstScreen, preloaderFadeDuration);
-    }, 3900);
+    }, 5400);
   }
 }
 

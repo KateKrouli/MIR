@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,maximum-scale=1,user-scalable=0">
+    <title></title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Соберите свой идеальный зимний вечер">
+    <meta property="og:description" content="Персональный сценарий зимнего вечера от Mir Supreme">
+    <meta property="og:image" content="https://mirsupreme.marieclaire.ru/img/share.jpg">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Персональный сценарий зимнего вечера от Mir Supreme">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://mirsupreme.marieclaire.ru/img/share.jpg">
+    <link rel="stylesheet" href="css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+    <header>
+</header>
+    <div class="first-screen first-screen--preload">
+  <div class="first-screen__scene-image" aria-hidden="true"></div>
+  <div class="first-screen__glitter first-screen__glitter--scene" aria-hidden="true"></div>
+  <div class="first-screen__preloader">
+    <div class="first-screen__glitter first-screen__glitter--preloader" aria-hidden="true"></div>
+    <div class="first-screen__logos">
+      <div class="first-screen__logo first-screen__logo--1">
+        <img src="img/logo-1.webp" alt="">
+      </div>
+      <span>x</span>
+      <div class="first-screen__logo first-screen__logo--2">
+        <img src="img/logo-2.svg" alt="">
+      </div>
+    </div>
+    <div class="first-screen__subtitle">СПЕЦИАЛЬНЫЙ ПРОЕКТ</div>
+  </div>
+  <div class="first-screen__header" aria-hidden="true">
+    <div class="first-screen__header-logo first-screen__header-logo--1">
+      <img src="img/logo-2.svg" alt="">
+    </div>
+    <div class="first-screen__header-logo first-screen__header-logo--2">
+      <img src="img/logo-1.webp" alt="">
+    </div>
+  </div>
+  <div class="first-screen__container">
+    <div class="first-screen__titles">
+      <div class="first-screen__title first-screen__title--1">ВЕЧЕР</div>
+      <div class="first-screen__title first-screen__title--2">по вашему</div>
+      <div class="first-screen__title first-screen__title--3">сценарию</div>
+    </div>
+    <div class="first-screen__texts">
+      <div class="first-screen__text first-screen__text--1"><p>В декабре город напоминает многогранный алмаз. Днем он ослепляет витринами, а вечером сияет тысячами огней. <br>Но сегодня мы предлагаем сделать шаг в сторону от шумных проспектов и открыть совершенно иной город. <br>Приватный, тактильный, настроенный только на вашу волну. Вместе с премиальной картой Mir Supreme от платежной системы “Мир” мы создали интерактивный гид по Москве.</p></div>
+      <div class="first-screen__timeline">
+         <div class="first-screen__timeline-line"></div>
+        <div class="first-screen__timeline-item first-screen__timeline-item--1">
+          <div>1</div>
+          <p>Отметьте <br>несколько локаций</p>
+        </div>
+        <div class="first-screen__timeline-item first-screen__timeline-item--2">
+          <div>2</div>
+          <p>Соберите <br>идеальный маршрут</p>
+        </div>
+        <div class="first-screen__timeline-item first-screen__timeline-item--3">
+          <div>3</div>
+          <p>Наслаждайтесь <br>вашим вечером</p>
+        </div>
+      </div>
+    </div>
+      <a href="#map" class="first-screen__button">собрать маршрут <img src="img/arrow.svg" alt=""></a>
+  </div>
+  <div class="coockie">
+    <p>Мы используем cookie-файлы. Оставаясь на сайте,
+      вы подтверждаете свое <a href="https://st-spcdn1.woman.ru/policy/cookie_policy_shkulev_digital.pdf" target="_blank">согласие на их использование</a>.
+    </p>
+    <button type="button" value="СОГЛАСЕН">СОГЛАСЕН</button>
+  </div>
+</div>
+    <section class="map" id="map">
+  <div class="map__header">
+    <div class="map__logo map__logo--1"><img src="img/logo-2.svg" alt="Логотип Mir Supreme"></div>
+    <div class="map__logo map__logo--2"><img src="img/logo-1.webp" alt="Логотип Marie Claire"></div>
+  </div>
+  <div class="map__container">
+    <div class="map__title map__title--1">Есть город, который видят не все</div>
+    <div class="map__title map__title--2">До Нового года осталось совсем немного </div>
+    <div class="map__text">Соберите свой идеальный зимний вечер! Выберите две точки на карте - место для прогулки и уютный ресторан. А третью, секретную локацию, мы откроем сами и соединим всё в ваш личный новогодний маршрут</div>
+    <a href="#map-walk" class="map__button">выбрать места <img src="img/arrow.svg" alt=""></a>
+  </div>
+  <div class="map-walk" id="map-walk">
+  <div class="map-walk__markers" data-map-places></div>
+  <div class="map__footer map__footer--walk">
+    <div class="map__step">шаг 1/3</div>
+    <div class="map__footer-title">выберите место, с которого начнется ваш идеальный вечер</div>
+    <div class="map__footer-text">Наводите курсор на активные точки, для выбора — кликните</div>
+  </div>
+    <div class="map__footer map__footer--dinner">
+    <div class="map__step">шаг 2/3</div>
+    <div class="map__footer-title">где будем ужинать?</div>
+    <div class="map__footer-text">Наводите курсор на активные точки, для выбора — кликните</div>
+  </div>
+  <div class="map__footer map__footer--finish">
+    <div class="map__step">шаг 3/3</div>
+    <div class="map__footer-title">почти готово</div>
+    <div class="map__footer-text">Ищем, какая локация станет идеальным финалом вашего вечера…</div>
+  </div>
+  <div class="map__label">
+    <div>
+      подробнее на
+      <a href="https://vamprivet.ru" target="_blank">vamprivet.ru</a>
+    </div>
+  </div>
+</div>
+</section>
+    <footer>
+  <script src="files/places.js"></script>
+  <script src="js/mir_glitter_widget_shimmer.js"></script>
+  <script src="js/app.js"></script>
+</footer>
+
+</body>
+</html>
