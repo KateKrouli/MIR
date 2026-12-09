@@ -369,8 +369,7 @@ p {
   content: "";
   position: absolute;
   top: 25px;
-  left: 25px;
-  right: 25px;
+  left: 140px;
   height: 1px;
   background-color: #9cffd9;
   box-shadow: 0 0 17px 0 #00eb91, 0 0 17px 0 #00eb91;
@@ -417,6 +416,7 @@ p {
   text-align: center;
   text-transform: uppercase;
   color: #ded5d0;
+  background: #10151e;
 }
 .first-screen__timeline-item p {
   font-weight: 500;
@@ -1649,7 +1649,7 @@ p {
     opacity: 0;
   }
   to {
-    width: calc(100% - 50px);
+    width: calc(100% - 280px);
     opacity: 1;
   }
 }
@@ -1878,8 +1878,7 @@ p {
 }
 .first-screen__timeline::after {
   top: 1.302083vw;
-  left: 1.302083vw;
-  right: 1.302083vw;
+  left: 7.291667vw;
   height: 0.052083vw;
   box-shadow: 0 0 0.885417vw 0 #00eb91, 0 0 0.885417vw 0 #00eb91;
 }
@@ -2314,7 +2313,7 @@ p {
     opacity: 0;
   }
   to {
-    width: calc(100% - 2.604167vw);
+    width: calc(100% - 14.583333vw);
     opacity: 1;
   }
 }

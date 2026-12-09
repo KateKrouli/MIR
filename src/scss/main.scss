@@ -365,8 +365,7 @@ p {
       content: '';
       position: absolute;
       top: 25px;
-      left: 25px;
-      right: 25px;
+      left: 140px;
       height: 1px;
       background-color: #9cffd9;
       box-shadow: 0 0 17px 0 #00eb91, 0 0 17px 0 #00eb91;
@@ -418,6 +417,7 @@ p {
         text-align: center;
         text-transform: uppercase;
         color: #ded5d0;
+        background: #10151e;
       }
 
       p {
@@ -1839,7 +1839,7 @@ p {
   }
 
   to {
-    width: calc(100% - 50px);
+    width: calc(100% - 280px);
     opacity: 1;
   }
 }
