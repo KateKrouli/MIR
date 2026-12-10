@@ -132,6 +132,10 @@ p {
   overflow: hidden;
 }
 
+span.highlight {
+  color: #00925A;
+}
+
 .first-screen {
   width: 100%;
   min-height: 100vh;
@@ -235,6 +239,13 @@ p {
   opacity: 0;
   animation: first-screen-logo-reveal 0.8s ease-out 1.8s forwards;
 }
+.first-screen__logos span {
+  font-weight: 400;
+  font-size: 37px;
+  line-height: 87%;
+  text-align: center;
+  color: #fff;
+}
 .first-screen__header {
   position: absolute;
   top: 0;
@@ -270,13 +281,6 @@ p {
 }
 .first-screen__logo--2 {
   margin-top: 14px;
-}
-.first-screen span {
-  font-weight: 400;
-  font-size: 37px;
-  line-height: 87%;
-  text-align: center;
-  color: #fff;
 }
 .first-screen__subtitle {
   font-weight: 500;
@@ -1079,6 +1083,7 @@ p {
 
 .timeline__scroll {
   position: relative;
+  overflow: hidden;
 }
 
 .timeline {
@@ -1101,15 +1106,15 @@ p {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 170px;
+  gap: 120px;
   padding-left: 92px;
   width: max-content;
 }
 .timeline__content {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: flex-start;
-  gap: 170px;
+  gap: 120px;
   padding-left: 92px;
   width: max-content;
 }
@@ -1135,7 +1140,7 @@ p {
   position: relative;
   display: flex;
   justify-content: flex-start;
-  gap: 170px;
+  gap: 120px;
   padding-left: 92px;
 }
 .timeline__line::after {
@@ -1256,8 +1261,9 @@ p {
 }
 
 .timeline__content > .share-block {
-  flex: 0 0 800px;
-  min-width: 800px;
+  flex: 0 0 560px;
+  min-width: 560px;
+  padding-right: 120px;
 }
 
 .final--active .timeline--entered .timeline__line::after {
@@ -1368,8 +1374,8 @@ p {
   align-items: center;
   justify-content: flex-start;
   padding-top: 50px;
-  width: 100%;
-  flex: 0 0 auto;
+  width: 800px;
+  flex-shrink: 0;
 }
 .share-block__container {
   display: flex;
@@ -1821,6 +1827,9 @@ p {
 .first-screen__logos {
   margin-top: -0.3125vw;
 }
+.first-screen__logos span {
+  font-size: 1.927083vw;
+}
 .first-screen__header {
   gap: 1.041667vw;
   padding: 1.041667vw;
@@ -1836,9 +1845,6 @@ p {
 }
 .first-screen__logo--2 {
   margin-top: 0.729167vw;
-}
-.first-screen span {
-  font-size: 1.927083vw;
 }
 .first-screen__subtitle {
   font-size: 1.041667vw;
@@ -2054,11 +2060,11 @@ p {
   margin-top: 1.041667vw;
 }
 .timeline__top {
-  gap: 8.854167vw;
+  gap: 6.25vw;
   padding-left: 4.791667vw;
 }
 .timeline__content {
-  gap: 8.854167vw;
+  gap: 6.25vw;
   padding-left: 4.791667vw;
 }
 .timeline__item {
@@ -2072,7 +2078,7 @@ p {
   font-size: 0.729167vw;
 }
 .timeline__line {
-  gap: 8.854167vw;
+  gap: 6.25vw;
   padding-left: 4.791667vw;
 }
 .timeline__line::after {
@@ -2128,13 +2134,15 @@ p {
 }
 
 .timeline__content > .share-block {
-  flex: 0 0 41.666667vw;
-  min-width: 41.666667vw;
+  flex: 0 0 29.166667vw;
+  min-width: 29.166667vw;
+  padding-right: 6.25vw;
 }
 
 .share-block {
   gap: 2.239583vw;
   padding-top: 2.604167vw;
+  width: 41.666667vw;
 }
 .share-block__container {
   gap: 2.239583vw;

@@ -93,6 +93,10 @@ p {
   overflow: hidden;
 }
 
+span.highlight {
+ color: #00925A;
+}
+
 .first-screen {
   width: 100%;
   min-height: 100vh;
@@ -207,6 +211,14 @@ p {
     transform: translate(-50%, -50%);
     opacity: 0;
     animation: first-screen-logo-reveal 0.8s ease-out 1.8s forwards;
+
+    span {
+      font-weight: 400;
+      font-size: 37px;
+      line-height: 87%;
+      text-align: center;
+      color: #fff;
+    }
   }
 
   &__header {
@@ -253,14 +265,6 @@ p {
     &--2 {
       margin-top: 14px;
     }
-  }
-
-  span {
-    font-weight: 400;
-    font-size: 37px;
-    line-height: 87%;
-    text-align: center;
-    color: #fff;
   }
 
   &__subtitle {
@@ -1194,6 +1198,7 @@ p {
 
 .timeline__scroll {
   position: relative;
+  overflow: hidden;
 }
 
 .timeline {
@@ -1217,16 +1222,16 @@ p {
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 170px;
+      gap: 120px;
       padding-left: 92px;
       width: max-content;
     }
 
     &__content {
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
       justify-content: flex-start;
-      gap: 170px;
+      gap: 120px;
       padding-left: 92px;
       width: max-content;
     }
@@ -1256,7 +1261,7 @@ p {
       position: relative;
       display: flex;
       justify-content: flex-start;
-      gap: 170px;
+      gap: 120px;
       padding-left: 92px;
 
       &::after {
@@ -1396,8 +1401,9 @@ p {
 }
 
 .timeline__content > .share-block {
-  flex: 0 0 800px;
-  min-width: 800px;
+  flex: 0 0 560px;
+  min-width: 560px;
+  padding-right: 120px;
 }
 
 .final--active .timeline--entered .timeline__line::after {
@@ -1508,8 +1514,8 @@ p {
   align-items: center;
   justify-content: flex-start;
   padding-top: 50px;
-  width: 100%;
-  flex: 0 0 auto;
+  width: 800px;
+  flex-shrink: 0;
 
   &__container {
     display: flex;
