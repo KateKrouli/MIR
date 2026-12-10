@@ -302,6 +302,9 @@ const createPlaceMarker = (place, position, placeIndex) => {
     preview.dataset.image = place.image;
   }
 
+  const container = document.createElement('div');
+  container.className = 'place__container';
+
   const imageContainer = document.createElement('div');
   imageContainer.className = hasImage
     ? 'place__image'
@@ -327,7 +330,8 @@ const createPlaceMarker = (place, position, placeIndex) => {
   description.textContent = typeof place.description === 'string' ? place.description : '';
   info.append(name, description);
 
-  preview.append(imageContainer, info);
+  container.append(imageContainer, info);
+  preview.append(container);
   markerContainer.append(preview);
   marker.append(markerContainer);
   return marker;
@@ -904,6 +908,12 @@ if (mapWalk) {
       && !marker.classList.contains('marker--preview-open')
       && !clickedVisiblePlaceButton
     ) {
+      // Remove preview-open from all other markers
+      markerContainer?.querySelectorAll('.marker--preview-open').forEach((m) => {
+        if (m !== marker) {
+          m.classList.remove('marker--preview-open');
+        }
+      });
       marker.classList.add('marker--preview-open');
       return;
     }
@@ -916,6 +926,10 @@ if (mapWalk) {
         return;
       }
 
+      // Remove preview-open from all markers first
+      markerContainer?.querySelectorAll('.marker--preview-open').forEach((m) => {
+        m.classList.remove('marker--preview-open');
+      });
       selectPlace(marker);
     }
   });
@@ -1010,4 +1024,13 @@ if (firstScreen) {
       }
     }, { once: true });
   }
+}
+
+// to-top button scroll handler
+const toTopButton = document.querySelector('.to-top');
+if (toTopButton) {
+  toTopButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
